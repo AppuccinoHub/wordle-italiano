@@ -631,12 +631,13 @@
           '<button data-act="mode" data-mode="oggi" aria-pressed="' + (state.mode === 'oggi' ? 'true' : 'false') + '">Oggi</button>' +
           '<button data-act="mode" data-mode="pratica" aria-pressed="' + (state.mode === 'pratica' ? 'true' : 'false') + '">Pratica</button>' +
         '</div>' +
-        '<p class="quando">' + esc(titleFor(level)) + '<br>' + esc(status) +
+        '<p class="quando">' + esc(titleFor(level)) + ' · ' + esc(status) +
           '<span class="en" lang="en"> · ' + esc(day) + (level.inglese ? ' · ' + enMode : '') + '</span></p>' +
       '</div>' +
-      '<aside class="lato">' + (ended ? htmlEsito(level) : htmlHint(level)) + '</aside>' +
+      '<aside class="lato">' + (ended ? '' : htmlHint(level)) + '</aside>' +
       '<div class="griglia-wrap">' + htmlGrid() + '</div>' +
       '<div class="sotto">' + (ended ? '' : htmlKeyboard()) + '</div>' +
+      (ended ? '<div class="esito-velo">' + htmlEsito(level) + '</div>' : '') +
     '</section>';
   }
 
