@@ -60,6 +60,10 @@
     return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   }
 
+  function wordmark() {
+    return '<span class="marca-nome">Parol<em>ine</em></span>';
+  }
+
   function lemon(size) {
     return '<svg class="limone-segno" width="' + size + '" height="' + size + '" viewBox="0 0 64 64" aria-hidden="true">' +
       '<rect width="64" height="64" rx="14" fill="#0D4F6B"/>' +
@@ -366,7 +370,7 @@
       }).join('');
     }).join('\n');
     const name = level.id === 5 ? 'AP' : 'Livello ' + level.id;
-    return 'limone · ' + name + ' · ' + n + '/6\n\n' + rows + '\n\n' + SHARE_URL;
+    return 'Paroline · ' + name + ' · ' + n + '/6\n\n' + rows + '\n\n' + SHARE_URL;
   }
 
   function doShare() {
@@ -418,13 +422,13 @@
         '<button class="icona" data-act="contrast" aria-pressed="' + (state.settings.contrasto ? 'true' : 'false') + '" aria-label="Contrasto alto">◐</button>' +
       '</div>';
     if (state.view === 'home') {
-      return '<button class="marca-btn" data-act="home" aria-label="limone, inizio">' + lemon(36) +
-        '<span class="marca-nome">limone</span></button>' + tools;
+      return '<button class="marca-btn" data-act="home" aria-label="Paroline, inizio">' + lemon(36) +
+        wordmark() + '</button>' + tools;
     }
     const level = levelById(state.levelId);
     return '<button class="indietro" data-act="home" aria-label="Torna ai livelli"><span aria-hidden="true">←</span> <span class="indietro-parola">Livelli</span></button>' +
       '<button class="marca-btn" data-act="home" aria-label="Torna all’inizio">' + lemon(32) +
-      '<span class="marca-nome">limone</span></button>' + tools +
+      wordmark() + '</button>' + tools +
       '<span class="sr-only">Stai giocando: ' + esc(titleFor(level)) + '</span>';
   }
 
@@ -442,7 +446,7 @@
       '<section class="hero">' +
         '<div class="marchio">' + lemon(64) +
           '<p class="kicker">cinque lettere</p>' +
-          '<h1>limone</h1>' +
+          '<h1>Parol<em>ine</em></h1>' +
         '</div>' +
         '<p class="lead">La parola del giorno, per tutta la classe.</p>' +
         '<p class="en" lang="en">The same daily word for everyone in class.</p>' +

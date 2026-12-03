@@ -1,4 +1,4 @@
-# limone
+# Paroline
 
 Parole italiane di cinque lettere, per la classe. Stesso meccanismo di un gioco di tentativi, con un aspetto e un nome suoi: costa amalfitana, non una copia di Wordle.
 
