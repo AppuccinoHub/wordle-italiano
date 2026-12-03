@@ -1,0 +1,19 @@
+{
+  "name": "limone",
+  "short_name": "limone",
+  "description": "Cinque lettere in italiano, per la classe.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F3E6CF",
+  "theme_color": "#0D4F6B",
+  "lang": "it",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

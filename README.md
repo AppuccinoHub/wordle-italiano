@@ -1,2 +1,7 @@
-# wordle-italiano
-Wordle Italiano: 5-letter Italian word game for all levels
+# limone
+
+Parole italiane di cinque lettere, per la classe. Stesso meccanismo di un gioco di tentativi, con un aspetto e un nome suoi: costa amalfitana, non una copia di Wordle.
+
+Si gioca su GitHub Pages: [appuccinohub.github.io/wordle-italiano](https://appuccinohub.github.io/wordle-italiano/).
+
+Livelli: 1 Facile, 2, 3, 4, AP. Parola del giorno (stessa per tutta la classe, fuso di New York) e pratica libera. Le statistiche restano nel browser.
