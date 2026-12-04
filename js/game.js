@@ -29,6 +29,7 @@
     hintCat: false,
     end: null,
     justSubmitted: false,
+    pendingSubmit: false,
     shake: false,
     overlay: null,
     shareFallback: '',
@@ -73,6 +74,27 @@
       '<path d="M40 16c7 2 12 8 10 14-6-1-11 0-14 4 1-8 1-14 4-18z" fill="#D8F5E4"/>' +
       '<path d="M44 18c4 3 7 7 6 10" stroke="#178A45" stroke-width="1.4" fill="none" stroke-linecap="round"/>' +
       '</svg>';
+  }
+
+  let guessesPromise = null;
+  function ensureGuesses() {
+    if (guessesPromise) return guessesPromise;
+    guessesPromise = fetch('js/guesses.txt').then(function (res) {
+      if (!res.ok) throw new Error('guesses');
+      return res.text();
+    }).then(function (text) {
+      const lines = text.split('\n');
+      for (let i = 0; i < lines.length; i++) {
+        const word = lines[i].trim();
+        if (word.length === 5 && !DICT_SET.has(word)) {
+          DICT_SET.add(word);
+          DICT.push(word);
+        }
+      }
+    }).catch(function () {
+      guessesPromise = null;
+    });
+    return guessesPromise;
   }
 
   function buildDict() {
@@ -137,7 +159,7 @@
 
   function todayPack(level) {
     const date = L.nyDate();
-    const idx = L.dailyIndex(date, level.id, level.words.length);
+    const idx = L.dailyIndex(date, level.id, level.words.length, level.legacy);
     return { date: date, entry: level.words[idx] };
   }
 
@@ -273,7 +295,7 @@
   }
 
   function typingLocked() {
-    return state.view !== 'play' || state.overlay || state.end || state.justSubmitted;
+    return state.view !== 'play' || state.overlay || state.end || state.justSubmitted || state.pendingSubmit;
   }
 
   function typeLetter(ch) {
@@ -294,7 +316,7 @@
     render();
   }
 
-  function submit() {
+  async function submit() {
     if (state.view !== 'play' || state.overlay || state.end || state.justSubmitted) return;
     const level = levelById(state.levelId);
     const guess = L.fold(state.current);
@@ -310,6 +332,12 @@
       showToast(level.inglese ? 'Già provata. Already tried.' : 'Già provata.');
       render();
       return;
+    }
+    if (level.valida === 'lista') {
+      state.pendingSubmit = true;
+      try { await ensureGuesses(); } catch (err) { /* keep the small list */ }
+      state.pendingSubmit = false;
+      if (state.view !== 'play' || state.end) return;
     }
     if (level.valida === 'lista' && !DICT_SET.has(guess)) {
       const near = L.suggest(guess, DICT, state.entry.w);
@@ -807,6 +835,7 @@ if (folded.length === 1 && folded >= 'A' && folded <= 'Z') {
     state.oggi = saved.oggi;
     state.pratica = saved.pratica;
     buildDict();
+    ensureGuesses();
     if (state.settings.screen === 'play' && state.settings.levelId) {
       state.levelId = state.settings.levelId;
       state.mode = state.settings.mode || 'oggi';

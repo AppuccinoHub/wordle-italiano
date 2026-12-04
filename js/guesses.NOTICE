@@ -1,0 +1,18 @@
+guesses.txt is derived from the Italian Hunspell dictionary
+“Estensione linguistica italiana” (Italian Writing Aids), version 5.1.0.
+
+Source: LibreOffice dictionaries, packaged in Debian as hunspell-it
+(upstream https://libreitalia.org).
+
+Copyright (C) 2001, 2002 Gianluca Turconi
+Copyright (C) 2002–2007 Gianluca Turconi and Davide Prina
+Copyright (C) 2010–2015 Andrea Pescetti
+Copyright (C) 2020 LibreItalia — Marina Latini
+and other contributors to the Italian Writing Aids extension.
+
+License: GNU General Public License, version 3.
+https://www.gnu.org/licenses/gpl-3.0.html
+
+The list keeps dictionary forms that are exactly five letters after
+accent marks are folded (è → e, à → a, and so on). Capitalized proper
+nouns were dropped. A short classroom blocklist removed vulgar words.

@@ -53,9 +53,12 @@
     return h >>> 0;
   }
 
-  function dailyIndex(dateIso, levelId, length) {
-    if (!length) return 0;
-    return hash(dateIso + '|limone|' + levelId) % length;
+  function dailyIndex(dateIso, levelId, length, legacyLength) {
+    const h = hash(dateIso + '|limone|' + levelId);
+    const useLegacy = legacyLength && dateIso <= '2026-12-04';
+    const n = useLegacy ? legacyLength : length;
+    if (!n) return 0;
+    return h % n;
   }
 
   function score(guess, answer) {
