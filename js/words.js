@@ -533,7 +533,7 @@
         inglese: true,
         emoji: true,
         indizio: 'auto',
-        valida: 'aperta',
+        valida: 'lista',
         words: L1
       },
       {
@@ -545,7 +545,7 @@
         inglese: true,
         emoji: false,
         indizio: 'auto',
-        valida: 'aperta',
+        valida: 'lista',
         words: L2
       },
       {

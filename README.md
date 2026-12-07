@@ -10,7 +10,7 @@ Livelli: 1 Facile, 2, 3, 4, AP. Parola del giorno (stessa per tutta la classe, f
 
 ## Allowed guesses
 
-`js/guesses.txt` is the list used to accept guesses in levels 3, 4, and AP (levels 1 and 2 still accept any five letters). It is loaded after the page, not in the first download.
+`js/guesses.txt`, together with every level’s answer words, is the list used to accept guesses at all levels. It is loaded after the page, not in the first download. A guess is judged only after that list has arrived.
 
 The list is derived from the Italian Hunspell dictionary **Estensione linguistica italiana** version 5.1.0, the dictionary shipped with LibreOffice and in Debian as `hunspell-it` (upstream [LibreItalia](https://libreitalia.org)).
 

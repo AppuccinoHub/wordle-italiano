@@ -77,7 +77,9 @@
   }
 
   let guessesPromise = null;
+  let guessesLoaded = false;
   function ensureGuesses() {
+    if (guessesLoaded) return Promise.resolve();
     if (guessesPromise) return guessesPromise;
     guessesPromise = fetch('js/guesses.txt').then(function (res) {
       if (!res.ok) throw new Error('guesses');
@@ -91,10 +93,31 @@
           DICT.push(word);
         }
       }
-    }).catch(function () {
+      DATA.levels.forEach(function (level) {
+        level.words.forEach(function (entry) {
+          if (!DICT_SET.has(entry.w)) {
+            DICT_SET.add(entry.w);
+            DICT.push(entry.w);
+          }
+        });
+      });
+      guessesLoaded = true;
+    }).catch(function (err) {
       guessesPromise = null;
+      throw err;
     });
     return guessesPromise;
+  }
+
+  async function readyGuesses() {
+    for (let attempt = 0; attempt < 3 && !guessesLoaded; attempt++) {
+      try {
+        await ensureGuesses();
+      } catch (err) {
+        await new Promise(function (resolve) { setTimeout(resolve, 300); });
+      }
+    }
+    return guessesLoaded;
   }
 
   function buildDict() {
@@ -294,6 +317,13 @@
     toastTimer = setTimeout(function () { el.classList.remove('visibile'); }, 1900);
   }
 
+  function hideToast() {
+    const el = document.getElementById('toast');
+    if (!el) return;
+    el.classList.remove('visibile');
+    clearTimeout(toastTimer);
+  }
+
   function typingLocked() {
     return state.view !== 'play' || state.overlay || state.end || state.justSubmitted || state.pendingSubmit;
   }
@@ -317,7 +347,7 @@
   }
 
   async function submit() {
-    if (state.view !== 'play' || state.overlay || state.end || state.justSubmitted) return;
+    if (state.view !== 'play' || state.overlay || state.end || state.justSubmitted || state.pendingSubmit) return;
     const level = levelById(state.levelId);
     const guess = L.fold(state.current);
     state.current = guess;
@@ -333,22 +363,27 @@
       render();
       return;
     }
-    if (level.valida === 'lista') {
-      state.pendingSubmit = true;
-      try { await ensureGuesses(); } catch (err) { /* keep the small list */ }
-      state.pendingSubmit = false;
-      if (state.view !== 'play' || state.end) return;
+    state.pendingSubmit = true;
+    const loaded = await readyGuesses();
+    state.pendingSubmit = false;
+    if (state.view !== 'play' || state.end) return;
+    if (!loaded) {
+      state.shake = true;
+      showToast('Un momento, riprova · try again in a moment');
+      render();
+      return;
     }
-    if (level.valida === 'lista' && !DICT_SET.has(guess)) {
+    if (!DICT_SET.has(guess)) {
       const near = L.suggest(guess, DICT, state.entry.w);
       state.shake = true;
-      showToast(near ? 'Quasi: volevi dire ' + near + '?' : 'Non è nella lista. Prova un’altra parola.');
+      showToast(near ? 'Quasi: volevi dire ' + near + '?' : 'Non è una parola italiana · not an Italian word');
       render();
       return;
     }
     state.guesses.push(guess);
     state.current = '';
     state.shake = false;
+    hideToast();
     const marks = L.score(guess, state.entry.w);
     state.live = 'Tentativo ' + state.guesses.length + ': ' + L.describeGuess(guess, marks);
     if (guess === state.entry.w) {
